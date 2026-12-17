@@ -65,3 +65,24 @@ jobs:
         with:
           name: FocusDay-${{ matrix.os }}
           path: desktop/dist/*
+
+  publish-release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-macos, build-android, build-windows-linux]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download all platform builds
+        uses: actions/download-artifact@v4
+        with:
+          pattern: FocusDay-*
+          path: release-assets
+          merge-multiple: true
+      - name: Publish GitHub Release with downloads
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: FocusDay ${{ github.ref_name }}
+          generate_release_notes: true
+          files: release-assets/**/*
