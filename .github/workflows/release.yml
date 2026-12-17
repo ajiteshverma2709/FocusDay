@@ -30,14 +30,14 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - name: Build Android 16 APK
+      - name: Build Android 12+ APK
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: FocusDay-Android16-APK
+          name: FocusDay-Android12Plus-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   build-windows-linux:

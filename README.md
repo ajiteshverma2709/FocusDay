@@ -1,6 +1,6 @@
 # FocusDay
 
-> **A peaceful, 100% offline Daily Reset Routine Tracker, Pomodoro & Countdown Timer, Ambient Sound Studio, and Aesthetic Flip Clock — built natively for macOS, Android 16, Windows, and Linux.**
+> **A peaceful, 100% offline Daily Reset Routine Tracker, Pomodoro & Countdown Timer, Ambient Sound Studio, and Aesthetic Flip Clock — built natively for macOS, Android 12+, Windows, and Linux.**
 
 ---
 
@@ -21,7 +21,7 @@
 ```text
 FocusDay/
 ├── macos/                     # Native SwiftUI + AppKit app (arm64 macOS 13+)
-├── android/                   # Native Kotlin + Jetpack Compose app (Android 16 / API 36)
+├── android/                   # Native Kotlin + Jetpack Compose app (Android 12+ / API 31+)
 ├── desktop/                   # Cross-platform Electron app for Windows & Linux
 └── .github/workflows/         # Automated multi-platform CI & release builds
 ```
@@ -39,8 +39,8 @@ chmod +x build.sh
 open FocusDay.app
 ```
 
-### Android 16 (`android/`)
-Requires JDK 17 and Android SDK Platform 36 (`compileSdk = 36`, `targetSdk = 36`).
+### Android 12+ (`android/`)
+Supports Android 12 (API 31) and newer (`minSdk = 31`). Built with JDK 17 and Android SDK Platform 36 (`compileSdk = 36`, `targetSdk = 36`). The APK targets current Android behavior while remaining installable on API 31+ devices.
 ```bash
 cd android
 ./gradlew assembleDebug
@@ -60,7 +60,7 @@ npm run build:linux # Build Linux .AppImage & .deb
 ---
 
 ## Automated Releases (GitHub Actions)
-Pushing a version tag (e.g. `v1.0.0`) automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to build artifacts for **macOS**, **Android 16**, **Windows**, and **Linux**.
+Pushing a version tag (e.g. `v1.0.0`) automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to build artifacts for **macOS**, **Android 12+**, **Windows**, and **Linux**.
 
 ---
 
