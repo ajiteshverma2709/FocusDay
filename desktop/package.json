@@ -2,6 +2,11 @@
   "name": "focusday-desktop",
   "version": "1.0.0",
   "description": "FocusDay — Daily Reset Routine, Pomodoro & Countdown Timer, Peaceful Ambience & Flip Clock for Windows and Linux",
+  "homepage": "https://github.com/ajiteshverma2709/FocusDay",
+  "author": {
+    "name": "Ajitesh Kumar Verma",
+    "email": "vermaajites613@gmail.com"
+  },
   "main": "main.js",
   "license": "MIT",
   "scripts": {
@@ -28,6 +33,7 @@
     "linux": {
       "target": ["AppImage", "deb"],
       "category": "Utility",
+      "maintainer": "Ajitesh Kumar Verma <vermaajites613@gmail.com>",
       "icon": "icon.png"
     }
   },
