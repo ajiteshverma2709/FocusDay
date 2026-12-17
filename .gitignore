@@ -1,0 +1,10 @@
+.DS_Store
+*.log
+macos/FocusDay.app/
+macos/AppIcon.iconset/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+desktop/node_modules/
+desktop/dist/

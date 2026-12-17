@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' file: data:; media-src 'self' file: data:; style-src 'self' 'unsafe-inline';" />
+  <title>FocusDay</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="theme-misty-forest ui-liquid-glass glass-icons">
+  <div id="bg-layer"></div>
+  <div id="bg-dim"></div>
+
+  <!-- Main Workspace -->
+  <div id="main-view" class="app-shell">
+    <header class="glass-card header-bar">
+      <div class="brand">
+        <div class="glass-icon cyan">✓</div>
+        <span class="brand-title">FocusDay</span>
+      </div>
+
+      <div class="header-stats">
+        <span class="stat-pill" id="stat-day">Day 1</span>
+        <span class="stat-pill" id="stat-streak">0d streak</span>
+        <span class="stat-pill" id="stat-minutes">0m today</span>
+        <span class="stat-pill" id="stat-done">0/3 done</span>
+      </div>
+
+      <div class="header-actions">
+        <button id="btn-flip-clock" class="btn btn-primary">Flip Clock</button>
+        <div class="dropdown">
+          <button id="btn-day-menu" class="btn btn-secondary">Day 1 ▾</button>
+          <div id="day-menu" class="dropdown-menu hidden">
+            <button data-action="next-day">Advance to Next Day (+1)</button>
+            <button data-action="prev-day">Step Back 1 Day (-1)</button>
+            <hr />
+            <button data-action="reset-keep">Reset to Day 1 (Keep History)</button>
+            <button data-action="reset-all" class="danger">Full Reset to Day 1 (Clear All)</button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <!-- Left: Routine Tracker -->
+      <section class="glass-card routine-card">
+        <div class="row-between">
+          <h2>Today's Routine</h2>
+          <span id="progress-pct" class="pct-text">0%</span>
+        </div>
+        <div class="progress-track"><div id="progress-fill"></div></div>
+
+        <div id="task-list" class="task-list"></div>
+
+        <form id="add-task-form" class="add-task-row">
+          <input id="new-time" type="text" placeholder="Time" class="input input-sm" />
+          <input id="new-title" type="text" placeholder="Add daily habit or task..." class="input input-grow" required />
+          <input id="new-category" type="text" value="1. Focus" class="input input-md" />
+          <input id="new-mins" type="number" min="1" placeholder="Min" class="input input-xs" />
+          <button type="submit" class="btn btn-primary">+</button>
+        </form>
+
+        <div class="notes-row">
+          <div class="glass-icon yellow">✎</div>
+          <input id="daily-notes" type="text" placeholder="Quick notes or today's focus target..." class="input input-grow" />
+        </div>
+      </section>
+
+      <!-- Right: Timer + Ambience -->
+      <div class="right-col">
+        <section class="glass-card timer-card">
+          <div class="segmented" id="timer-modes">
+            <button data-mode="pomodoro" class="active">Pomodoro</button>
+            <button data-mode="countdown">Timer</button>
+            <button data-mode="stopwatch">Stopwatch</button>
+          </div>
+
+          <div id="pomo-controls" class="sub-controls">
+            <div class="pill-row">
+              <button data-phase="focus" class="pill active">Focus</button>
+              <button data-phase="shortBreak" class="pill">Short Break</button>
+              <button data-phase="longBreak" class="pill">Long Break</button>
+            </div>
+            <div class="pill-row">
+              <button data-preset="25,5,15" class="pill-sm active">25/5</button>
+              <button data-preset="50,10,20" class="pill-sm">50/10</button>
+              <button data-preset="90,15,30" class="pill-sm">90/15</button>
+            </div>
+          </div>
+
+          <div id="countdown-presets" class="pill-row hidden">
+            <button data-mins="10" class="pill-sm">10m</button>
+            <button data-mins="20" class="pill-sm">20m</button>
+            <button data-mins="25" class="pill-sm">25m</button>
+            <button data-mins="30" class="pill-sm active">30m</button>
+            <button data-mins="45" class="pill-sm">45m</button>
+            <button data-mins="60" class="pill-sm">60m</button>
+          </div>
+
+          <div class="timer-ring-wrap">
+            <svg viewBox="0 0 120 120" class="timer-svg">
+              <circle cx="60" cy="60" r="52" class="ring-bg" />
+              <circle id="ring-progress" cx="60" cy="60" r="52" class="ring-fg" />
+            </svg>
+            <div class="timer-center">
+              <div id="timer-display" class="timer-digits">25:00</div>
+              <div id="active-task-label" class="timer-sub">0 pomodoros today</div>
+            </div>
+          </div>
+
+          <div class="timer-buttons">
+            <button id="btn-timer-reset" class="btn btn-secondary">↺</button>
+            <button id="btn-timer-toggle" class="btn btn-primary">Start</button>
+          </div>
+        </section>
+
+        <section class="glass-card ambience-card">
+          <div class="row-between">
+            <h3>Peaceful Ambience &amp; UI</h3>
+            <label class="checkbox-label">
+              <input id="toggle-glass-icons" type="checkbox" checked /> Glass Icons
+            </label>
+          </div>
+
+          <div class="segmented" id="ui-style-picker">
+            <button data-uistyle="liquid-glass" class="active">Liquid Glass</button>
+            <button data-uistyle="soft-aurora">Soft Aurora</button>
+            <button data-uistyle="minimal-dark">Minimal Matte</button>
+          </div>
+
+          <div class="row-between small-label">
+            <span>Background</span>
+            <button id="btn-pick-bg" class="link-btn">Choose Image...</button>
+          </div>
+          <div id="bg-picker" class="chip-grid">
+            <button data-bg="misty-forest" class="chip active">Misty Forest</button>
+            <button data-bg="cozy-sunset" class="chip">Warm Sunset</button>
+            <button data-bg="starry-night" class="chip">Starry Night</button>
+            <button data-bg="rainy-window" class="chip">Rainy Evening</button>
+            <button data-bg="zen-slate" class="chip">Zen Slate</button>
+            <button data-bg="custom-image" class="chip">Custom Image</button>
+          </div>
+
+          <div class="slider-row">
+            <span>Dim</span>
+            <input id="dim-slider" type="range" min="0" max="0.75" step="0.02" value="0.38" />
+          </div>
+
+          <div class="row-between small-label">
+            <span>Focus Music / Sound</span>
+            <button id="btn-pick-audio" class="link-btn">Load Audio...</button>
+          </div>
+          <div id="sound-picker" class="chip-grid">
+            <button data-sound="off" class="chip active">Off</button>
+            <button data-sound="lofi-pad" class="chip">Lo-Fi Pad</button>
+            <button data-sound="soft-rain" class="chip">Soft Rain</button>
+            <button data-sound="brown-noise" class="chip">Warm Noise</button>
+            <button data-sound="forest-breeze" class="chip">Forest Breeze</button>
+            <button data-sound="custom-audio" class="chip">Custom Audio</button>
+          </div>
+
+          <div class="slider-row">
+            <span>Vol</span>
+            <input id="vol-slider" type="range" min="0" max="1" step="0.02" value="0.45" />
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fullscreen Flip Clock View -->
+  <div id="flip-view" class="flip-shell hidden">
+    <div id="flip-date" class="flip-date">THURSDAY, DEC 17</div>
+    <div class="flip-tiles">
+      <div class="flip-tile"><span id="flip-hour">12</span><span id="flip-ampm" class="ampm">PM</span><div class="hinge"></div></div>
+      <div class="colon">:</div>
+      <div class="flip-tile"><span id="flip-min">00</span><div class="hinge"></div></div>
+      <div id="flip-sec-colon" class="colon">:</div>
+      <div id="flip-sec-tile" class="flip-tile flip-tile-sm"><span id="flip-sec">00</span><div class="hinge"></div></div>
+    </div>
+    <div class="flip-controls">
+      <label><input id="flip-24h" type="checkbox" /> 24h</label>
+      <label><input id="flip-sec-toggle" type="checkbox" checked /> Seconds</label>
+      <label><input id="flip-matte-toggle" type="checkbox" checked /> Classic Matte</label>
+      <button id="btn-exit-flip" class="btn btn-secondary">Exit Flip Clock (Esc)</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
