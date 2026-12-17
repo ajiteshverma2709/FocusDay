@@ -68,7 +68,7 @@ jobs:
 
   publish-release:
     if: startsWith(github.ref, 'refs/tags/v')
-    needs: [build-macos, build-android, build-windows-linux]
+    needs: [build-android, build-windows-linux]
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -86,3 +86,21 @@ jobs:
           name: FocusDay ${{ github.ref_name }}
           generate_release_notes: true
           files: release-assets/**/*
+
+  publish-macos-asset:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [build-macos, publish-release]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download macOS build
+        uses: actions/download-artifact@v4
+        with:
+          name: FocusDay-macOS
+          path: release-macos
+      - name: Add macOS download to GitHub Release
+        uses: softprops/action-gh-release@v3
+        with:
+          tag_name: ${{ github.ref_name }}
+          files: release-macos/**/*
