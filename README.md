@@ -16,6 +16,12 @@
 
 ---
 
+## FocusDay Reel
+
+[Watch the 25-second FocusDay demo](final%20focusday%20reel2.mp4).
+
+---
+
 ## Repository Structure
 
 ```text
@@ -41,28 +47,3 @@ open FocusDay.app
 
 ### Android 12+ (`android/`)
 Supports Android 12 (API 31) and newer (`minSdk = 31`). Built with JDK 17 and Android SDK Platform 36 (`compileSdk = 36`, `targetSdk = 36`). The APK targets current Android behavior while remaining installable on API 31+ devices.
-```bash
-cd android
-./gradlew assembleDebug
-# APK output: android/app/build/outputs/apk/debug/app-debug.apk
-```
-
-### Windows & Linux (`desktop/`)
-Requires Node.js 20+.
-```bash
-cd desktop
-npm install
-npm start          # Run locally
-npm run build:win  # Build Windows .exe (NSIS + Portable)
-npm run build:linux # Build Linux .AppImage & .deb
-```
-
----
-
-## Automated Releases (GitHub Actions)
-Pushing a version tag (e.g. `v1.0.0`) automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml) to build artifacts for **macOS**, **Android 12+**, **Windows**, and **Linux**.
-
----
-
-## License
-MIT License — see [LICENSE](LICENSE).
